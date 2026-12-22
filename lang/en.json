@@ -755,5 +755,6 @@
   "banner.covers": "some games have no cover on this PC - look them up online? (sends their names to Steam's store)",
   "btn.look_up": "look them up",
   "btn.no": "no",
-  "lib.pick_folder": "select the game folder"
+  "lib.pick_folder": "select the game folder",
+  "verdict.out_of_memory": "The game ran out of memory - lower its texture quality and anti-aliasing, then start it again."
 }

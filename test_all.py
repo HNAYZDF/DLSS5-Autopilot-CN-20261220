@@ -1306,7 +1306,7 @@ check("rate-limit fallback message exists", hasattr(sources, "last_fallback"))
 check("api cache path set", "api-cache" in str(sources._API_CACHE))
 check("download supports retry", "attempts" in net.download.__code__.co_varnames)
 check("update points at the right repo", update.REPO.endswith("DLSS5-Autopilot"))
-check("version is 3.0.0", update.VERSION == "3.0.0", update.VERSION)
+check("version is 3.0.1", update.VERSION == "3.0.1", update.VERSION)
 
 from core import log as _log  # noqa: E402
 _log.write("test run")
@@ -11587,9 +11587,9 @@ from core import diagnose as _dpkg  # noqa: E402
 # 3.0 gate (amd log read from the binaries, headset mode, pending probe, gated
 # work-area/two-GPU advice, plural texts, the foveated route): routes 1404,
 # body 1095, chain 1986, process 391 (+ the heartbeat disproving "not started")
-# - each cap that size + 5.
+# - each cap that size + 5. 3.0.1: chain 2015 (std::bad_alloc #1104, own probe).
 _parts = {"model": 517, "layer": 107, "evidence": 1625, "process": 396,  # pass 3: +3, the verdicts say when and what to re-check  # evidence +3: its own words for a renderer no route reaches
-          "helper": 254, "live": 414, "routes": 1409, "body": 1100, "chain": 1990}  # routes +5: a dump the session went on after (gate 2.0.5)
+          "helper": 254, "live": 414, "routes": 1409, "body": 1100, "chain": 2020}  # routes +5: a dump the session went on after (gate 2.0.5)
 _sizes = {n: sum(1 for _ in open(SRC_DIR / "core" / "diagnose" / f"{n}.py",
                                  encoding="utf8"))
           for n in _parts}
@@ -23506,8 +23506,8 @@ _oldG = ("<pre id=\"t\">x\nThe program is plain Python (standard library), packa
          "no packing beyond the standard PyInstaller bootloader.\nUsers reported it. The !ml suffix marks a verdict "
          "on a new, unsigned, low-prevalence PyInstaller build. Earlier releases were flagged the same way.</pre>")
 _newG = _msG.rust_text(_oldG)
-check("MS page: the 3.x text is the Rust build - Cargo.lock, sources.rs, Khronos, Pictures/Videos - "
-      "and no PyInstaller", "PyInstaller" not in _newG and "Cargo.lock" in _newG and "sources.rs" in _newG
+check("MS page: the 3.x text is the Rust build - sources.rs, Khronos, Pictures/Videos - "
+      "and no PyInstaller", "PyInstaller" not in _newG and "written in Rust" in _newG and "sources.rs" in _newG
       and "HKCU\\Software\\Khronos" in _newG and "Pictures/Videos\\DLSS5-Autopilot" in _newG, _newG)
 check("MS page: page() refuses a 3.x page that still says PyInstaller, and one over the form's 1900 characters",
       'if "PyInstaller" in text:' in src_of(_msG.page) and "ADDITIONAL_MAX" in src_of(_msG.page)
@@ -23803,6 +23803,67 @@ check("stream: the Sunshine entry starts the game with its launch arguments",
 check("stream: add/remove/add keeps one apps.json backup, the first",
       _stB == ["apps.json.dlss5-backup-20261213-000001"] and _stC2.backup == _stC3.backup
       and "first changed it is kept as" in _stC3.message, (_stB, _stC3))
+
+
+section("3.0 REPORTS: OUR OWN PROBE, OUT OF MEMORY, THE WORK AREA IT RAN AT")
+from core import community as _cm31, probe as _pr31, verdicts as _vd31  # noqa: E402
+from core.diagnose import process as _dp31  # noqa: E402
+_rp31 = (SRC_DIR / "probe" / "probe.cpp").read_text(encoding="utf8")
+check("probe: the name core/ looks for is the one the add-on registers",
+      f'NAME = "{_pr31.ADDON_NAME}"' in _rp31)
+check("diagnose: our own probe is never another DLSS hook, on any route (#1104)",
+      all(_dp31._foreign_hooks([_pr31.ADDON_NAME, "OptiScaler NR"], r) == ["OptiScaler NR"]
+          for r in ("feeder", "bridge", "native", "renodx", "upstream", "standalone", "uplift",
+                    "foveated", "amd", "optiscaler", "remix")))
+with tempfile.TemporaryDirectory() as _t31:
+    _d31 = Path(_t31)
+    (_d31 / installer.MANIFEST).write_text(json.dumps(
+        {"path": "feeder", "exe": "MetroLL.exe", "bitness": 32, "api": "DX11", "files": []}), encoding="utf8")
+    (_d31 / "ReShade.log").write_text(
+        '23:54:30:553 [53804] | INFO  | Registered add-on "DLSS 5 Feed (32-bit) 2.0.0" v0.0.0.0 using ReShade API version 20.\n'
+        '23:54:30:559 [53804] | INFO  | Registered add-on "dlss5-probe" v0.4.0.0 using ReShade API version 20.\n',
+        encoding="utf8")
+    (_d31 / "dlss5-feed.log").write_text(
+        "23:54:26.655  dlss5-feed32 2.0.0 commit 9bd0af3 (built Nov 12 2026 19:16:48) attached.\n"
+        '23:54:36.240  ### EXCEPTION RECORDED ###  exception 0xE06D7363 (C++ exception: std::bad_alloc -- '
+        '"bad allocation") at 75ACD784 in C:\\WINDOWS\\System32\\KERNELBASE.dll; this add-on was last doing: '
+        "nothing yet\n", encoding="utf8")
+    _r31 = diagnose.analyse(_d31)
+check("diagnose: a bad_alloc in the feed's crash record is out of memory, not a feeder bug (#1104)",
+      _r31.verdict.startswith("The game ran out of memory") and "probe" not in _r31.verdict
+      and any("32-bit game can use 2 GB" in f.detail for f in _r31.findings), _r31.verdict)
+check("verdicts: out of memory is a stage the list knows", _vd31.outcome(_r31.verdict) == "failed",
+      _vd31.stage(_r31.verdict))
+_w31 = lambda m: _cm31.record(None, "optiscaler", "worked", measured=m,  # noqa: E731
+                              settings={"wa": 75, "pr": 0}).get("set")
+check("share: the settings carry the work area the session was measured at (#1110)",
+      _w31({"res": 35, "ms": 16.15})["wa"] == 35 and _w31({})["wa"] == 75, _w31({"res": 35}))
+
+check("runtime list: the two 310.9.16 builds say which cards they run on (#1088)",
+      gpu.build_label("310.9.16").endswith("RTX 20 to 50, lighter")
+      and gpu.build_label("310.9.16-nvidia").endswith("RTX 50 only, lighter")
+      and gpu.build_label("310.8.0") == "310.8.0")
+check("runtime refusal: NVIDIA's 310.9.16 on an older card names the build that runs (#1088)",
+      "Pick 310.9.16 (without -nvidia)" in gpu.other_build("310.9.16-nvidia") and not gpu.other_build("310.8.0")
+      and (SRC_DIR / "core" / "installer.py").read_text(encoding="utf8").count("gpu.other_build(") == 4)
+
+from core import amdnr as _am31  # noqa: E402
+_tb301 = ('Traceback (most recent call last):\n  File "core/installer.py", line 5608, in _install_optiscaler\n'
+          "core.installer.InstallError: Build 310.9.16-nvidia will not run on your card.\n\n"
+          + "THIS BUILD WILL NOT RUN ON YOUR CARD. It contains no code for RTX 40 (sm_89)." + gpu.other_build("310.9.16-nvidia"))
+with tempfile.TemporaryDirectory() as _t301:
+    (Path(_t301) / installer.MANIFEST).write_text(json.dumps(
+        {"path": "optiscaler", "exe": "g.exe", "bitness": 64, "api": "DX12", "files": [], "complete": False}), encoding="utf8")
+    _r301 = diagnose.analyse(Path(_t301), last_error=_tb301)
+check("#1088: the refusal is read from the traceback although what to pick comes after it",
+      _r301.verdict.startswith("The build picked will not run on this card"), _r301.verdict)
+check("...and the finding names the 310.9.16 that runs",
+      any("310.9.16 (without -nvidia)" in f.detail for f in _r301.findings), _r301.verdict)
+check("amd route: the list marks what it cannot read, and not the build it takes",
+      gpu.build_label("310.9.16", _am31.DLSSNR_PICKS).endswith("not for this route")
+      and gpu.build_label("310.9.16-nvidia", _am31.DLSSNR_PICKS) == "310.9.16-nvidia")
+check("310.9.16 does not get the sentence about the 310.8 builds",
+      all(gpu.tier_note(s, "310.9.16") is None and gpu.tier_note(s) for s in (75, 86, 89, 120)))
 
 
 section("RESULT")

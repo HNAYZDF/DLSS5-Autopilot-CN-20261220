@@ -755,5 +755,6 @@
   "banner.covers": "alguns jogos deste PC não têm capa - procurar online? (envia os nomes deles para a loja da Steam)",
   "btn.look_up": "procurar online",
   "btn.no": "não",
-  "lib.pick_folder": "selecione a pasta do jogo"
+  "lib.pick_folder": "selecione a pasta do jogo",
+  "verdict.out_of_memory": "O jogo ficou sem memória - reduza a qualidade das texturas e o antialiasing e inicie-o de novo."
 }

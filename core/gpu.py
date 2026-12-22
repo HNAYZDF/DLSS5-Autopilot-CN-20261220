@@ -490,10 +490,40 @@ def order_dlssnr(entries: list[dict], sm: int | None) -> list[dict]:
     return first + rest
 
 
+# Runtime 310.9.16 comes as two builds of one name: NVIDIA's own file has code
+# for RTX 50 only, ShortFuse's compatibility build has it for sm_75 to sm_120
+# (read out of both files, 2026-12-22). #1088 picked the first on an RTX 4090
+# and was told 310.9.16 cannot run there, with the other one line below it.
+NR_NEW, NR_NEW_NVIDIA = "310.9.16", "310.9.16-nvidia"
+
+
+def build_label(name: str, takes: tuple = ()) -> str:
+    """A runtime build as the version list shows it. `takes`: the builds the
+    route can read, when it reads the model out instead of running the file
+    (amd) - which cards the file has code for says nothing there."""
+    if takes:
+        return name if name in takes else f"{name}  -  not for this route"
+    if name == NR_NEW:
+        return f"{name}  -  RTX 20 to 50, lighter"
+    if name == NR_NEW_NVIDIA:
+        return f"{name}  -  RTX 50 only, lighter"
+    return name
+
+
+def other_build(name: str) -> str:
+    """What to pick instead of a build this card has no code for, or ""."""
+    if name != NR_NEW_NVIDIA:
+        return ""
+    return (f"\n\nPick {NR_NEW} (without -nvidia) instead: the same model, with "
+            f"code for RTX 20 to 50.")
+
+
 def tier_note(sm: int | None, chosen: str = "") -> str | None:
     """One honest sentence about what this card gets, for the log and notes."""
     if sm is None:
         return None
+    if chosen.startswith(NR_NEW) and sm >= 75:
+        return None     # the sentences below are about the 310.8 builds
     if sm >= 120:
         return ("RTX 50: this is NVIDIA's own FP8 build, full speed. The "
                 "3 September Game Ready driver ships the same runtime, but a "

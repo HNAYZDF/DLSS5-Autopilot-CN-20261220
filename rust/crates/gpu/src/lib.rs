@@ -571,9 +571,40 @@ pub fn order_dlssnr(entries: &[Value], sm: Option<i64>) -> Result<Vec<Value>, &'
     Ok(first)
 }
 
+// Runtime 310.9.16 comes as two builds of one name: NVIDIA's own file has
+// code for RTX 50 only, ShortFuse's compatibility build for sm_75 to sm_120
+// (#1088 picked the first on an RTX 4090).
+pub const NR_NEW: &str = "310.9.16";
+pub const NR_NEW_NVIDIA: &str = "310.9.16-nvidia";
+
+/// A runtime build as the version list shows it. `takes`: the builds the
+/// route can read, when it reads the model out instead of running the file
+/// (amd) - which cards the file has code for says nothing there.
+pub fn build_label(name: &str, takes: &[&str]) -> String {
+    if !takes.is_empty() {
+        return if takes.contains(&name) { name.to_string() } else { format!("{name}  -  此路线不可用") };
+    }
+    match name {
+        NR_NEW => format!("{name}  -  RTX 20 至 50，更轻量"),
+        NR_NEW_NVIDIA => format!("{name}  -  仅限 RTX 50，更轻量"),
+        _ => name.to_string(),
+    }
+}
+
+/// What to pick instead of a build this card has no code for, or "".
+pub fn other_build(name: &str) -> String {
+    if name != NR_NEW_NVIDIA {
+        return String::new();
+    }
+    format!("\n\nPick {NR_NEW} (without -nvidia) instead: the same model, with code for RTX 20 to 50.")
+}
+
 /// One honest sentence about what this card gets, for the log and notes.
-pub fn tier_note(sm: Option<i64>) -> Option<&'static str> {
+pub fn tier_note(sm: Option<i64>, chosen: &str) -> Option<&'static str> {
     let sm = sm?;
+    if chosen.starts_with(NR_NEW) && sm >= 75 {
+        return None; // the sentences below are about the 310.8 builds
+    }
     Some(if sm >= 120 {
         "RTX 50: this is NVIDIA's own FP8 build, full speed. The 3 September Game Ready driver ships the same runtime, but a game still needs the add-on to ask for neural rendering - swapping DLSS DLLs alone does nothing."
     } else if sm == 89 {

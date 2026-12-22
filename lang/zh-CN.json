@@ -734,5 +734,6 @@
   "banner.covers": "本机上有一些游戏没有封面 - 要上网查找吗？（会把游戏名称发送给 Steam 商店）",
   "btn.look_up": "上网查找",
   "btn.no": "否",
-  "lib.pick_folder": "选择游戏文件夹"
+  "lib.pick_folder": "选择游戏文件夹",
+  "verdict.out_of_memory": "游戏内存不足——请降低纹理质量和抗锯齿，然后重新启动游戏。"
 }

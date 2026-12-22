@@ -318,7 +318,7 @@ is backed up beside it and 'uninstall' puts it back. If the mod misbehaves after
         let (compat, why_gpu) = dlss5_gpu::check(Path::new(&nr_path), sm);
         if compat == Some(false) && !opt.ignore_gpu_mismatch {
             if want(&opt.dlssnr).is_some() {
-                return Err(install_error(format!("Build {label} will not run on {your}.\n\n{why_gpu}")));
+                return Err(install_error(format!("Build {label} will not run on {your}.\n\n{why_gpu}{}", dlss5_gpu::other_build(&label))));
             }
             tried.push(label.clone());
             c.log(&format!("      skipped {label} - {why_gpu}"));
@@ -339,7 +339,7 @@ is backed up beside it and 'uninstall' puts it back. If the mod misbehaves after
     c.log(&format!("      GPU check: {why_gpu}"));
     rep.notes.push(format!("dlssnr version: {label}"));
     comp_set(rep, "dlssnr", J::s(&label));
-    if let Some(tier) = dlss5_gpu::tier_note(sm) {
+    if let Some(tier) = dlss5_gpu::tier_note(sm, &label) {
         c.log(&format!("      {tier}"));
         rep.notes.push(tier.into());
     }
@@ -585,12 +585,12 @@ with its own DLSS frame generation can offer 3x/4x on an RTX 40. If frame genera
     c.log(&format!("      GPU check: {why_}"));
     rep.notes.push(format!("dlssnr version: {label}"));
     comp_set(rep, "dlssnr", J::s(&label));
-    if let Some(tier) = dlss5_gpu::tier_note(sm_) {
+    if let Some(tier) = dlss5_gpu::tier_note(sm_, &label) {
         c.log(&format!("      {tier}"));
         rep.notes.push(tier.into());
     }
     if compat_ == Some(false) && !opt.ignore_gpu_mismatch {
-        return Err(install_error(format!("Build {label} will not run on your card.\n\n{why_}")));
+        return Err(install_error(format!("Build {label} will not run on your card.\n\n{why_}{}", dlss5_gpu::other_build(&label))));
     }
 
     if opti_needs_dlss(opt) {
@@ -1203,7 +1203,7 @@ pub fn install_foveated(
         let (compat, why_gpu) = dlss5_gpu::check(Path::new(&nr_path), sm);
         if compat == Some(false) && !opt.ignore_gpu_mismatch {
             if want(&opt.dlssnr).is_some() {
-                return Err(install_error(format!("Build {label} will not run on {your}.\n\n{why_gpu}")));
+                return Err(install_error(format!("Build {label} will not run on {your}.\n\n{why_gpu}{}", dlss5_gpu::other_build(&label))));
             }
             tried.push(label.clone());
             c.log(&format!("      skipped {label} - {why_gpu}"));
@@ -1223,7 +1223,7 @@ pub fn install_foveated(
     c.log(&format!("      GPU check: {why_gpu}"));
     rep.notes.push(format!("dlssnr version: {label}"));
     comp_set(rep, "dlssnr", J::s(&label));
-    if let Some(tier) = dlss5_gpu::tier_note(sm) {
+    if let Some(tier) = dlss5_gpu::tier_note(sm, &label) {
         c.log(&format!("      {tier}"));
         rep.notes.push(tier.into());
     }

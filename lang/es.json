@@ -755,5 +755,6 @@
   "banner.covers": "algunos juegos de este PC no tienen portada - ¿buscarlas en línea? (envía sus nombres a la tienda de Steam)",
   "btn.look_up": "buscar en línea",
   "btn.no": "no",
-  "lib.pick_folder": "selecciona la carpeta del juego"
+  "lib.pick_folder": "selecciona la carpeta del juego",
+  "verdict.out_of_memory": "El juego se quedó sin memoria - baja la calidad de las texturas y el antialiasing, y vuelve a iniciarlo."
 }

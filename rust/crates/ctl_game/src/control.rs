@@ -483,10 +483,10 @@ impl GameControl {
                 if truthy(&n) {
                     None
                 } else {
-                    dlss5_gpu::tier_note(self.sm_())
+                    dlss5_gpu::tier_note(self.sm_(), "")
                 }
             }
-            Err(_) => dlss5_gpu::tier_note(self.sm_()),
+            Err(_) => dlss5_gpu::tier_note(self.sm_(), ""),
         };
         self.tier_full = tier.unwrap_or("").to_string();
         v.write("", "");
@@ -1278,7 +1278,9 @@ impl GameControl {
             }
             "dlssnr" | "dlss" => {
                 let mut out = vec![(s(AUTO), "auto".to_string())];
-                out.extend(cat(key)?);
+                let nr = key == "dlssnr";
+                let takes: &[&str] = if self.route == dlss::AMD { &dlss5_amdnr::DLSSNR_PICKS } else { &[] };
+                out.extend(cat(key)?.into_iter().map(|(v, t)| (v, if nr { dlss5_gpu::build_label(&t, takes) } else { t })));
                 out
             }
             "dlssd" => {
