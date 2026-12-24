@@ -3,7 +3,7 @@
   "DX11/dlss": {
    "bridge": {
     "failed": 3,
-    "worked": 18
+    "worked": 19
    },
    "optiscaler": {
     "failed": 0,
@@ -51,7 +51,7 @@
    },
    "optiscaler": {
     "failed": 40,
-    "worked": 189
+    "worked": 194
    },
    "renodx": {
     "failed": 1,
@@ -513,7 +513,7 @@
   "621.47": {
    "bridge": {
     "failed": 0,
-    "worked": 2
+    "worked": 3
    },
    "feeder": {
     "failed": 0,
@@ -521,7 +521,7 @@
    },
    "optiscaler": {
     "failed": 0,
-    "worked": 8
+    "worked": 13
    },
    "renodx": {
     "failed": 0,
@@ -1792,6 +1792,10 @@
     "617.42": {
      "failed": 0,
      "worked": 2
+    },
+    "621.47": {
+     "failed": 0,
+     "worked": 1
     }
    },
    "measured": {
@@ -1801,15 +1805,28 @@
      "res": 75
     }
    },
-   "name": "Cronos - The New Dawn",
+   "name": "Cronos: The New Dawn",
    "routes": {
     "optiscaler": {
      "failed": 0,
-     "worked": 3
+     "worked": 4
     },
     "upstream": {
      "failed": 0,
      "worked": 1
+    }
+   },
+   "settings": {
+    "optiscaler": {
+     "n": 1,
+     "of": 1,
+     "set": {
+      "fg": false,
+      "nr": "310.8.SF-v2",
+      "pr": 0,
+      "st": 0,
+      "wa": 75
+     }
     }
    }
   },
@@ -3160,14 +3177,14 @@
     },
     "621.47": {
      "failed": 0,
-     "worked": 2
+     "worked": 3
     }
    },
    "name": "SquareEnix",
    "routes": {
     "bridge": {
      "failed": 1,
-     "worked": 9
+     "worked": 10
     },
     "feeder": {
      "failed": 0,
@@ -3176,8 +3193,8 @@
    },
    "settings": {
     "bridge": {
-     "n": 1,
-     "of": 1,
+     "n": 2,
+     "of": 2,
      "set": {
       "fg": false,
       "mv": 3,
@@ -4164,6 +4181,41 @@
     "upstream": {
      "failed": 0,
      "worked": 1
+    }
+   }
+  },
+  "john carpenter's toxic commando.exe": {
+   "drivers": {
+    "621.47": {
+     "failed": 0,
+     "worked": 1
+    }
+   },
+   "measured": {
+    "optiscaler": {
+     "ms": 13.31,
+     "n": 1,
+     "res": 75
+    }
+   },
+   "name": "John Carpenter's Toxic Commando",
+   "routes": {
+    "optiscaler": {
+     "failed": 0,
+     "worked": 1
+    }
+   },
+   "settings": {
+    "optiscaler": {
+     "n": 1,
+     "of": 1,
+     "set": {
+      "fg": false,
+      "nr": "310.8.SF-v2",
+      "pr": 0,
+      "st": 0,
+      "wa": 75
+     }
     }
    }
   },
@@ -6375,12 +6427,16 @@
     "617.70": {
      "failed": 0,
      "worked": 1
+    },
+    "621.47": {
+     "failed": 0,
+     "worked": 1
     }
    },
    "measured": {
     "optiscaler": {
-     "ms": 8.12,
-     "n": 2,
+     "ms": 13.54,
+     "n": 3,
      "res": 75
     }
    },
@@ -6392,11 +6448,24 @@
     },
     "optiscaler": {
      "failed": 1,
-     "worked": 3
+     "worked": 4
     },
     "upstream": {
      "failed": 1,
      "worked": 0
+    }
+   },
+   "settings": {
+    "optiscaler": {
+     "n": 1,
+     "of": 1,
+     "set": {
+      "fg": false,
+      "nr": "310.8.SF-v2",
+      "pr": 0,
+      "st": 0,
+      "wa": 75
+     }
     }
    }
   },
@@ -6836,6 +6905,40 @@
     }
    }
   },
+  "theouterworlds2-wingdk-shipping.exe": {
+   "drivers": {
+    "621.47": {
+     "failed": 0,
+     "worked": 1
+    }
+   },
+   "measured": {
+    "optiscaler": {
+     "ms": 4.36,
+     "n": 1,
+     "res": 75
+    }
+   },
+   "name": "The Outer Worlds 2",
+   "routes": {
+    "optiscaler": {
+     "failed": 0,
+     "worked": 1
+    }
+   },
+   "settings": {
+    "optiscaler": {
+     "n": 1,
+     "of": 1,
+     "set": {
+      "fg": false,
+      "nr": "310.8.0",
+      "pr": 0,
+      "st": 0
+     }
+    }
+   }
+  },
   "tlou-i.exe": {
    "drivers": {
     "616.56": {
@@ -7102,6 +7205,41 @@
     "optiscaler": {
      "failed": 1,
      "worked": 0
+    }
+   }
+  },
+  "warhammer 40000 space marine 2 - retail.exe": {
+   "drivers": {
+    "621.47": {
+     "failed": 0,
+     "worked": 1
+    }
+   },
+   "measured": {
+    "optiscaler": {
+     "ms": 16.9,
+     "n": 1,
+     "res": 75
+    }
+   },
+   "name": "Warhammer 40,000: Space Marine 2",
+   "routes": {
+    "optiscaler": {
+     "failed": 0,
+     "worked": 1
+    }
+   },
+   "settings": {
+    "optiscaler": {
+     "n": 1,
+     "of": 1,
+     "set": {
+      "fg": false,
+      "nr": "310.8.SF-v2",
+      "pr": 0,
+      "st": 0,
+      "wa": 75
+     }
     }
    }
   },
@@ -7509,6 +7647,6 @@
    }
   }
  },
- "generated": "2026-12-23T05:39:34Z",
- "reports": 756
+ "generated": "2026-12-24T11:28:38Z",
+ "reports": 762
 }
